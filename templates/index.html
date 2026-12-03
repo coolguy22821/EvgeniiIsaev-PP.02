@@ -1,8 +1,16 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><title>Регистрация</title></head><body>
+{% extends "base.html" %}{% block title %}Регистрация на конкурс{% endblock %}
+{% block content %}
+<section class="panel narrow">
 <h1>Регистрация на студенческий конкурс</h1>
-{% with messages=get_flashed_messages(with_categories=true) %}{% for c,m in messages %}<p>{{m}}</p>{% endfor %}{% endwith %}
-<form action="/register" method="post">
-<p>ФИО <input name="full_name" required></p><p>Группа <input name="group_name" required></p>
-<p>Email <input name="email" type="email" required></p><p>Конкурс <input name="competition_name" required></p>
-<button>Отправить заявку</button></form>
-<p><a href="/registrations">Заявки</a> | <a href="/notifications">Журнал уведомлений</a></p></body></html>
+<p class="muted">Заполните форму. После сохранения заявки система подготовит уведомление старосте вашей группы.</p>
+<form method="post" action="{{ url_for('register') }}">
+<label>ФИО участника *<input name="full_name" maxlength="120" required placeholder="Иванов Иван Иванович"></label>
+<label>Учебная группа *<input name="group_name" maxlength="60" required placeholder="ИС-21"></label>
+<label>Электронная почта *<input name="email" type="email" maxlength="160" required placeholder="student@example.com"></label>
+<label>Название конкурса *<input name="competition_name" maxlength="180" required placeholder="Название конкурса"></label>
+<label>Комментарий (необязательно)<textarea name="comment" rows="3" maxlength="1000" placeholder="Дополнительная информация"></textarea></label>
+<button type="submit">Отправить заявку</button>
+</form>
+<p class="small muted">Поля со звёздочкой обязательны. Не указывайте лишние персональные данные.</p>
+</section>
+{% endblock %}

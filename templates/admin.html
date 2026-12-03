@@ -1,0 +1,21 @@
+{% extends "base.html" %}{% block title %}Панель администратора{% endblock %}
+{% block content %}
+<div class="admin-head"><div><h1>Панель администратора</h1><p class="muted">Заявки и журнал уведомлений</p></div>
+<form method="post" action="{{ url_for('admin_logout') }}"><button class="secondary">Выйти</button></form></div>
+<div class="actions">
+<a class="button-link" href="{{ url_for('export_csv') }}">Выгрузить заявки CSV</a>
+<form method="post" action="{{ url_for('test_max') }}"><button class="secondary">Проверить подключение MAX</button></form>
+</div>
+<section class="panel">
+<h2>Заявки ({{ registrations|length }})</h2>
+{% if registrations %}<div class="table-wrap"><table><thead><tr><th>№</th><th>ФИО</th><th>Группа</th><th>Email</th><th>Конкурс</th><th>Дата</th></tr></thead><tbody>
+{% for r in registrations %}<tr><td>{{r.id}}</td><td>{{r.full_name}}</td><td>{{r.group_name}}</td><td>{{r.email}}</td><td>{{r.competition_name}}</td><td>{{r.created_at}}</td></tr>{% endfor %}
+</tbody></table></div>{% else %}<p class="muted">Заявок пока нет.</p>{% endif %}
+</section>
+<section class="panel">
+<h2>Журнал уведомлений</h2>
+{% if notifications %}<div class="table-wrap"><table><thead><tr><th>Заявка</th><th>Участник</th><th>Группа</th><th>Статус</th><th>Подробности</th><th>Дата</th></tr></thead><tbody>
+{% for n in notifications %}<tr><td>{{n.registration_id}}</td><td>{{n.full_name}}</td><td>{{n.group_name}}</td><td><span class="status {{n.status}}">{{n.status}}</span></td><td>{{n.details}}</td><td>{{n.created_at}}</td></tr>{% endfor %}
+</tbody></table></div>{% else %}<p class="muted">Записей пока нет.</p>{% endif %}
+</section>
+{% endblock %}
