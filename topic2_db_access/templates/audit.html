@@ -1,0 +1,1 @@
+{% extends "base.html" %}{% block content %}<h1>Журнал действий</h1><table><tr><th>Дата</th><th>Пользователь</th><th>Операция</th><th>Объект</th><th>Детали</th></tr>{% for r in rows %}<tr><td>{{r.created_at}}</td><td>{{r.username or '—'}}</td><td>{{r.action}}</td><td>{{r.object_type}} #{{r.object_id or '—'}}</td><td>{{r.details or ''}}</td></tr>{% endfor %}</table>{% endblock %}
