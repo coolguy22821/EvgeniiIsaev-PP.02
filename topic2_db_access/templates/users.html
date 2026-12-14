@@ -1,0 +1,1 @@
+{% extends "base.html" %}{% block content %}<h1>Пользователи и роли</h1><table><tr><th>ID</th><th>Логин</th><th>ФИО</th><th>Группа</th><th>Роли</th></tr>{% for u in users %}<tr><td>{{u.id}}</td><td>{{u.username}}</td><td>{{u.full_name}}</td><td>{{u.group_name or '—'}}</td><td>{{u.roles or '—'}}</td></tr>{% endfor %}</table>{% endblock %}
