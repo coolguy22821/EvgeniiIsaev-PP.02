@@ -3,6 +3,9 @@ from functools import wraps
 from flask import Flask, render_template, request, redirect, url_for, session, flash, abort, g
 from flask_wtf.csrf import CSRFProtect
 from werkzeug.security import check_password_hash, generate_password_hash
+from dotenv import load_dotenv
+
+load_dotenv()
 from database import get_db, init_db, seed_demo_data
 from rbac import has_permission, log_action
 
