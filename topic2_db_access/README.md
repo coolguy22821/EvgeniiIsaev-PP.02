@@ -24,7 +24,8 @@ cd topic2_db_access
 py -m venv .venv
 .venv\Scripts\Activate.ps1
 pip install -r requirements.txt
-$env:FLASK_SECRET_KEY = "set-a-long-random-secret"
+Copy-Item .env.example .env
+# Откройте .env и задайте собственный длинный FLASK_SECRET_KEY
 flask --app app init-db
 python app.py
 ```
