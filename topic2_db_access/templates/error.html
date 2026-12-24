@@ -1,1 +1,1 @@
-{% extends "base.html" %}{% block content %}<section><h1>Ошибка {{code}}</h1><p>{{message}}</p><a href="{{url_for('dashboard')}}">Назад</a></section>{% endblock %}
+{% extends "base.html" %}{% block content %}<section class="panel narrow"><h1>Ошибка {{ code }}</h1><p>{{ message }}</p><a href="{{ url_for('dashboard') if g.user else url_for('index') }}">Вернуться</a></section>{% endblock %}
